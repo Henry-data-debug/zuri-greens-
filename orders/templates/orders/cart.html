@@ -1,0 +1,96 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Your Bouquet Cart | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>Your Cart</span>
+        </div>
+        <h1>Your Bouquet Cart</h1>
+        <p>Review your hand-picked stems before customizing your ribbon and personal gift card.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        {% if items %}
+        <div class="cart-layout">
+            <div class="panel-card">
+                <form method="POST">
+                    {% csrf_token %}
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Flower</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                            <tr>
+                                <td>
+                                    <div class="cart-item-info">
+                                        {% if item.flower.image %}
+                                            <img src="{{ item.flower.image.url }}" alt="{{ item.flower.name }}" class="cart-thumb">
+                                        {% endif %}
+                                        <a href="{% url 'flower_detail' item.flower.id %}" class="cart-item-name">{{ item.flower.name }}</a>
+                                    </div>
+                                </td>
+                                <td>KSh {{ item.flower.price }}</td>
+                                <td>
+                                    <input type="number" name="quantity_{{ item.id }}" value="{{ item.quantity }}" min="1" class="qty-input" aria-label="Quantity for {{ item.flower.name }}">
+                                </td>
+                                <td><strong>KSh {{ item.total_price }}</strong></td>
+                                <td>
+                                    <a href="{% url 'remove_from_cart' item.id %}" class="remove-btn" title="Remove item" aria-label="Remove {{ item.flower.name }}">&times;</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <div class="cart-table-actions">
+                        <a href="{% url 'shop' %}" class="btn btn-soft btn-sm">&larr; Continue Shopping</a>
+                        <button type="submit" class="btn btn-outline-green btn-sm">Update Quantities</button>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="panel-card summary-card">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Bouquet Subtotal</span>
+                    <span>KSh {{ total }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Custom Ribbon &amp; Gift Card</span>
+                    <span style="color: var(--green-600); font-weight: 600;">Complimentary</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>KSh {{ total }}</span>
+                </div>
+                <a href="{% url 'checkout' %}" class="btn btn-primary">Proceed to Checkout &rarr;</a>
+            </aside>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🌿</div>
+            <h2>Your Bouquet Cart is Empty</h2>
+            <p>Start building your arrangement from our freshly harvested collection of roses, tulips, orchids, and more.</p>
+            <a href="{% url 'shop' %}" class="btn btn-primary">Explore Shop</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

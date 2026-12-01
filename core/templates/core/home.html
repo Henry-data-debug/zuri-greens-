@@ -1,0 +1,230 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Zuri Greens | Fibreglass Flower Pots, Fresh Bouquets &amp; Plants{% endblock %}
+
+{% block full_bleed %}
+<!-- Editorial Botanical Hero Section -->
+<section class="hero-section">
+    <div class="site-container hero-grid">
+        <div class="hero-content">
+            <span class="hero-eyebrow">🌿 Nairobi's Fibreglass Planters &amp; Botanical Studio</span>
+            <h1 class="hero-title">
+                Sculpted <em>Fibreglass Pots</em> &amp; Fresh Flower Bouquets
+            </h1>
+            <p class="hero-subtitle">
+                Elevate your home, patio, and celebrations with weather-resistant handcrafted fibreglass planters, vibrant hanging plants, and fresh hand-tied gifting bouquets delivered across Kenya.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'shop' %}" class="btn btn-gold">Shop All Products</a>
+                <a href="{% url 'fibreglass_pots' %}" class="btn btn-outline-light">Fibreglass Flower Pots</a>
+                <a href="{% url 'flower_bouquets' %}" class="btn btn-outline-light">Flower Bouquets</a>
+            </div>
+
+            <form method="get" action="{% url 'search_flowers' %}" class="hero-search" role="search">
+                <input type="text" name="q" placeholder="Search fibreglass pots, roses, tulips, ferns..." required>
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>{{ pots_count }}+</strong>
+                    <span>Fibreglass Pot Designs</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>{{ bouquets_count }}</strong>
+                    <span>Fresh Gifting Bouquets</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>{{ plants_count }}</strong>
+                    <span>Potted &amp; Hanging Plants</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            {% if min_price %}
+            <div class="hero-float-badge">
+                <div class="hero-float-icon">🌿</div>
+                <div>
+                    <strong>Zuri Greens Studio</strong>
+                    <span>Starting from KSh {{ min_price }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="hero-mosaic">
+                {% for flower in hero_flowers %}
+                <a href="{% url 'flower_detail' flower.id %}" class="hero-photo-card {% if forloop.first %}tall{% endif %}">
+                    {% if flower.image %}
+                        <img src="{{ flower.image.url }}" alt="{{ flower.name }}">
+                    {% endif %}
+                    <div class="hero-photo-caption">
+                        <span>{{ flower.name }}</span>
+                        <span>KSh {{ flower.price }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<!-- Shop by Category -->
+<section class="section">
+    <div class="site-container">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">Explore Our Studio</span>
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">From statement architectural fibreglass pots to hand-tied fresh gifting bouquets and lush living plants.</p>
+            </div>
+            <a href="{% url 'shop' %}" class="btn btn-outline-green btn-sm">Browse Shop &rarr;</a>
+        </div>
+
+        <div class="category-grid">
+            <a href="{% url 'fibreglass_pots' %}" class="category-card">
+                {% if pots_preview and pots_preview.image %}
+                    <img src="{{ pots_preview.image.url }}" alt="Fibreglass Flower Pots">
+                {% endif %}
+                <div class="category-card-body">
+                    <h3>Fibreglass Flower Pots</h3>
+                    <p>Lightweight, weatherproof sculpted, glossy, matte, and ombre planters for homes and patios.</p>
+                    <span class="category-link-arrow">Shop Fibreglass Pots &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'flower_bouquets' %}" class="category-card">
+                {% if bouquets_preview and bouquets_preview.image %}
+                    <img src="{{ bouquets_preview.image.url }}" alt="Flower Bouquets">
+                {% endif %}
+                <div class="category-card-body">
+                    <h3>Flower Bouquets</h3>
+                    <p>Fresh hand-tied roses, tulips, sunflowers, lilies, and orchids crafted for gifting loved ones.</p>
+                    <span class="category-link-arrow">Shop Flower Bouquets &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'potted_plants' %}" class="category-card">
+                {% if plants_preview and plants_preview.image %}
+                    <img src="{{ plants_preview.image.url }}" alt="Potted and Hanging Plants">
+                {% endif %}
+                <div class="category-card-body">
+                    <h3>Potted &amp; Hanging Plants</h3>
+                    <p>Vibrant geraniums, trailing ivy, succulents, and lush ferns ready to brighten your space.</p>
+                    <span class="category-link-arrow">Explore Plants &rarr;</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers Collection -->
+<section class="section section-alt" id="collection">
+    <div class="site-container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" style="margin-bottom: 0;">Best Sellers</h2>
+            </div>
+            <div class="filter-pills">
+                <a href="{% url 'shop' %}" class="filter-pill active">All</a>
+                <a href="{% url 'fibreglass_pots' %}" class="filter-pill">Fibreglass Pots</a>
+                <a href="{% url 'flower_bouquets' %}" class="filter-pill">Flower Bouquets</a>
+                <a href="{% url 'potted_plants' %}" class="filter-pill">Hanging Plants</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            {% for flower in flowers %}
+            <article class="product-card">
+                <a href="{% url 'flower_detail' flower.id %}" class="product-media">
+                    {% if flower.image %}
+                        <img src="{{ flower.image.url }}" alt="{{ flower.name }}" loading="lazy">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.png' %}" alt="No Image">
+                    {% endif %}
+                    <div class="product-badges">
+                        <span class="badge badge-seasonal">{{ flower.get_category_display }}</span>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <h3 class="product-title">
+                        <a href="{% url 'flower_detail' flower.id %}">{{ flower.name }}</a>
+                    </h3>
+                    <div class="product-footer">
+                        <span class="product-price">KSh {{ flower.price }}</span>
+                        <a href="{% url 'add_to_cart' flower.id %}" class="add-cart-icon-btn" title="Add to Cart" aria-label="Add {{ flower.name }} to Cart">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                <line x1="14" y1="9" x2="14" y2="15"></line>
+                                <line x1="11" y1="12" x2="17" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 44px;">
+            <a href="{% url 'shop' %}" class="btn btn-primary">Explore Full Shop &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Zuri Greens -->
+<section class="section">
+    <div class="site-container">
+        <div class="section-header centered">
+            <span class="section-kicker">The Zuri Greens Promise</span>
+            <h2 class="section-title">Built to Last, Arranged with Heart</h2>
+            <p class="section-subtitle">Whether you're styling a patio with fibreglass planters or gifting fresh blooms, quality leads everything we do.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏺</div>
+                <h3>Durable Fibreglass Craft</h3>
+                <p>Lightweight, UV-resistant, crack-proof planters finished in sleek modern gloss, matte, and ombre coats.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💐</div>
+                <h3>Fresh Gifting Bouquets</h3>
+                <p>Hand-tied daily with farm-fresh Kenyan roses, tulips, lilies, and custom gift ribbons and notes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Reliable Nairobi Delivery</h3>
+                <p>Safe transport for statement planters and hydrated same-day delivery for fresh flower bouquets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>Custom Colors &amp; Styling</h3>
+                <p>Looking for custom pot colors, bulk office planters, or wedding florals? Our team styles to order.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Custom Order CTA Banner -->
+<section class="page-section">
+    <div class="site-container">
+        <div class="cta-banner">
+            <div>
+                <span class="section-kicker" style="color: #c8f0d8;">Bespoke Planters &amp; Florals</span>
+                <h2>Need Custom Fibreglass Planters or Event Bouquets?</h2>
+                <p>Order directly from our shop or reach out to our Nairobi studio for custom planter finishes, landscaping bulk orders, and bespoke floral gifting.</p>
+            </div>
+            <div class="cta-banner-actions">
+                <a href="{% url 'contact' %}" class="btn btn-gold">Contact Zuri Greens</a>
+                <a href="{% url 'shop' %}" class="btn btn-outline-light">Visit Shop</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

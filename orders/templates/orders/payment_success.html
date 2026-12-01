@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Payment Successful | Zuri Greens{% endblock %}
+
+{% block content %}
+<div class="site-container">
+    <div class="status-card">
+        <div class="status-icon">🌿</div>
+        <h1>Payment Successful!</h1>
+        <p>Your payment has been received and your bouquet order is confirmed. Thank you for shopping with <strong>Zuri Greens</strong>!</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+    </div>
+</div>
+{% endblock %}

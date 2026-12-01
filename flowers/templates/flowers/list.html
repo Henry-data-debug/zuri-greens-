@@ -1,0 +1,82 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            {% if active_tab != 'shop' %}
+                <a href="{% url 'shop' %}">Shop</a>
+                <span>/</span>
+            {% endif %}
+            <span>{{ title }}</span>
+        </div>
+        <h1>{{ title }}</h1>
+        {% if subtitle %}
+            <p>{{ subtitle }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        <div class="section-header" style="justify-content: flex-end;">
+            <div class="filter-pills">
+                <a href="{% url 'shop' %}" class="filter-pill {% if active_tab == 'shop' %}active{% endif %}">All</a>
+                <a href="{% url 'fibreglass_pots' %}" class="filter-pill {% if active_tab == 'fibreglass_pots' %}active{% endif %}">Fibreglass Flower Pots</a>
+                <a href="{% url 'flower_bouquets' %}" class="filter-pill {% if active_tab == 'flower_bouquets' %}active{% endif %}">Flower Bouquets</a>
+                <a href="{% url 'potted_plants' %}" class="filter-pill {% if active_tab == 'potted_plants' %}active{% endif %}">Potted &amp; Hanging Plants</a>
+            </div>
+        </div>
+
+        {% if flowers %}
+        <div class="product-grid">
+            {% for flower in flowers %}
+            <article class="product-card">
+                <a href="{% url 'flower_detail' flower.id %}" class="product-media">
+                    {% if flower.image %}
+                        <img src="{{ flower.image.url }}" alt="{{ flower.name }}" loading="lazy">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.png' %}" alt="No Image">
+                    {% endif %}
+                    <div class="product-badges">
+                        <span class="badge badge-seasonal">{{ flower.get_category_display }}</span>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <h3 class="product-title">
+                        <a href="{% url 'flower_detail' flower.id %}">{{ flower.name }}</a>
+                    </h3>
+                    <div class="product-footer">
+                        <span class="product-price">KSh {{ flower.price }}</span>
+                        <a href="{% url 'add_to_cart' flower.id %}" class="add-cart-icon-btn" title="Add to Cart" aria-label="Add {{ flower.name }} to Cart">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                <line x1="14" y1="9" x2="14" y2="15"></line>
+                                <line x1="11" y1="12" x2="17" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🌿</div>
+            <h2>No Products Found Here Yet</h2>
+            <p>Explore our complete shop for handcrafted fibreglass flower pots, fresh bouquets, and living plants.</p>
+            <a href="{% url 'shop' %}" class="btn btn-primary">Shop All Products</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

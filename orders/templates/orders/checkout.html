@@ -1,0 +1,69 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Checkout | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'cart' %}">Cart</a>
+            <span>/</span>
+            <span>Checkout</span>
+        </div>
+        <h1>Delivery Details</h1>
+        <p>Tell us where to deliver your fresh Zuri Greens bouquet.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        <div class="flow-container">
+            <div class="stepper">
+                <div class="step-item active">
+                    <div class="step-num">1</div>
+                    <span>Delivery</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Customize</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2 style="font-size: 1.6rem; margin-bottom: 18px;">Recipient &amp; Delivery Information</h2>
+                <form method="POST" class="styled-form">
+                    {% csrf_token %}
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" rows="4" placeholder="Estate, building name, road, and delivery instructions in Nairobi..." required></textarea>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+                        <a href="{% url 'cart' %}" class="btn btn-soft">&larr; Back to Cart</a>
+                        <button type="submit" class="btn btn-primary">Continue to Customize &rarr;</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

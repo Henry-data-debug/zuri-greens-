@@ -1,0 +1,87 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About Us | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>About Us</span>
+        </div>
+        <h1>Our Botanical Story</h1>
+        <p>Rooted in Kenya's rich floral heritage, Zuri Greens brings handcrafted bouquets and natural greenery to every milestone.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        <div class="about-story-card">
+            <span class="section-kicker">Welcome to Zuri Greens</span>
+            <h2 class="section-title" style="margin-bottom: 16px;">Artfully Arranged, Sustainably Sourced</h2>
+            <p>
+                Welcome to <strong>Zuri Greens</strong> — your trusted destination for fresh flowers and lush botanical arrangements in Nairobi.
+                We specialize in crafting stunning floral bouquets that speak the language of love, gratitude, and celebration.
+                Whether you're gifting a birthday bouquet, styling wedding decor, or brightening someone's everyday space, our florists curate every stem with care.
+            </p>
+        </div>
+
+        <div class="about-two-col">
+            <div class="mission-card">
+                <span class="section-kicker">Purpose</span>
+                <h2>Our Mission</h2>
+                <p>To bring joy, freshness, and natural elegance into everyday lives through thoughtfully crafted, sustainable floral designs delivered on time.</p>
+            </div>
+            <div class="mission-card">
+                <span class="section-kicker">Looking Ahead</span>
+                <h2>Our Vision</h2>
+                <p>To be Kenya's most loved and trusted botanical florist, known for creativity, care, and lasting freshness in every petal we deliver.</p>
+            </div>
+        </div>
+
+        <div id="values">
+            <div class="section-header centered">
+                <span class="section-kicker">What Guides Us</span>
+                <h2 class="section-title">Our Core Values</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Sustainability</h3>
+                    <p>We partner with local Kenyan growers and use eco-friendly wrapping practices whenever possible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💚</div>
+                    <h3>Customer Delight</h3>
+                    <p>Your happiness and your recipient's smile are at the heart of every bouquet we tie.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Artisan Creativity</h3>
+                    <p>Every bouquet is a bespoke botanical composition arranged with balance, texture, and passion.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Timely Delivery</h3>
+                    <p>Fresh flowers hydrated and delivered right at the moment that matters most.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-banner" style="margin-top: 64px;">
+            <div>
+                <h2>Ready to Brighten Someone's Day?</h2>
+                <p>Explore our freshly harvested blooms and personalize your bouquet with custom ribbons and cards.</p>
+            </div>
+            <div class="cta-banner-actions">
+                <a href="{% url 'shop' %}" class="btn btn-gold">Visit Shop</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-light">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

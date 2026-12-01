@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Order Confirmed | Zuri Greens{% endblock %}
+
+{% block content %}
+<div class="site-container">
+    <div class="status-card">
+        <div class="status-icon">&#10003;</div>
+        <h1>Order Placed Successfully</h1>
+        <p>Thank you for choosing <strong>Zuri Greens</strong>! Our florists are preparing your fresh bouquet with care and will deliver it promptly.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Zuri Greens | Fresh Blooms &amp; Botanical Bouquets{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'icons/flower-icon.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Main Sticky Header & Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="site-container header-inner">
+            <a href="{% url 'home' %}" class="brand-logo" aria-label="Zuri Greens Home">
+                <img src="{% static 'icons/flower-icon.svg' %}" alt="Zuri Greens Emblem" class="brand-mark">
+                <div class="brand-text">
+                    <span class="brand-name">Zuri Greens</span>
+                    <span class="brand-tagline">Planters &amp; Florals</span>
+                </div>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+                <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+                <a href="{% url 'shop' %}" class="nav-link {% if request.resolver_match.url_name == 'shop' %}active{% endif %}">Shop</a>
+                <a href="{% url 'fibreglass_pots' %}" class="nav-link {% if request.resolver_match.url_name == 'fibreglass_pots' %}active{% endif %}">Fibreglass Flower Pots</a>
+                <a href="{% url 'flower_bouquets' %}" class="nav-link {% if request.resolver_match.url_name == 'flower_bouquets' %}active{% endif %}">Flower Bouquets</a>
+                <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+                <a href="{% url 'contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="{% url 'cart' %}" class="cart-pill {% if request.resolver_match.url_name == 'cart' %}active{% endif %}" aria-label="Shopping Cart">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Cart</span>
+                    {% if cart_count > 0 %}
+                        <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Hero / Banner Slot -->
+    {% block full_bleed %}{% endblock %}
+
+    <!-- Main Page Content -->
+    <main class="page-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Professional Multi-Column Footer -->
+    <footer class="site-footer">
+        <div class="site-container footer-grid">
+            <div class="footer-brand-col">
+                <a href="{% url 'home' %}" class="footer-brand">
+                    <img src="{% static 'icons/flower-icon.svg' %}" alt="Zuri Greens Emblem" class="footer-mark">
+                    <span class="footer-brand-name">Zuri Greens</span>
+                </a>
+                <p class="footer-description">
+                    Bringing nature's finest blooms and lush botanical arrangements to every celebration. Sustainably sourced, artfully arranged, and delivered fresh across Nairobi.
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">
+                        <img src="{% static 'icons/facebook.svg' %}" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn">
+                        <img src="{% static 'icons/instagram.svg' %}" alt="Instagram">
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter" class="social-btn">
+                        <img src="{% static 'icons/twitter.svg' %}" alt="Twitter">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shop Collections</h4>
+                <ul>
+                    <li><a href="{% url 'shop' %}">Shop All Products</a></li>
+                    <li><a href="{% url 'fibreglass_pots' %}">Fibreglass Flower Pots</a></li>
+                    <li><a href="{% url 'flower_bouquets' %}">Flower Bouquets</a></li>
+                    <li><a href="{% url 'potted_plants' %}">Potted &amp; Hanging Plants</a></li>
+                    <li><a href="{% url 'cart' %}">Your Cart</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="{% url 'about' %}">Our Story</a></li>
+                    <li><a href="{% url 'about' %}#values">Core Values</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    <li><a href="{% url 'contact' %}#message">Custom Event Orders</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Visit &amp; Contact</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <span class="contact-label">Location</span>
+                        <span>Along Northern Bypass, Opposite Peach Cars, Nairobi</span>
+                    </li>
+                    <li>
+                        <span class="contact-label">Phone</span>
+                        <a href="tel:0720827034">0720 827 034</a>
+                    </li>
+                    <li>
+                        <span class="contact-label">Email</span>
+                        <span>support@zurigreens.co.ke</span>
+                    </li>
+                    <li>
+                        <span class="contact-label">Hours</span>
+                        <span>Mon – Sat: 8:00 AM – 7:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="site-container footer-bottom-inner">
+                <p>&copy; 2026 Zuri Greens. All rights reserved.</p>
+                <p class="footer-location">Crafted with care in Nairobi, Kenya • Prices in KSh</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const header = document.getElementById('siteHeader');
+            const toggle = document.getElementById('navToggle');
+            const nav = document.getElementById('mainNav');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 12) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            if (toggle && nav) {
+                toggle.addEventListener('click', function() {
+                    const isOpen = nav.classList.toggle('open');
+                    toggle.classList.toggle('open', isOpen);
+                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            }
+        })();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

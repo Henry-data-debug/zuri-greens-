@@ -1,0 +1,54 @@
+/* about.css */
+body {
+    background-color: #f6fbf7;
+}
+
+.container.about-us {
+    text-align: left;
+    padding: 40px 20px;
+    border-radius: 12px;
+    max-width: 1000px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #1b5e20;
+    text-align: center;
+    margin-top: 0px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2em;
+    color: #2e7d32;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+.container.about-us h1 {
+    color: #1b5e20;
+    font-size: 60px;
+    margin-bottom: 30px;
+}
+
+.container.about-us p,
+.container.about-us li {
+    color: #26402c;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+nav.navbar {
+    position: sticky;
+    top: 35px;
+    background-color: #e8f5e9;
+    z-index: 999;
+    box-shadow: 0 2px 6px rgba(27, 94, 32, 0.12);
+}
+
+.core-values ul li {
+    list-style-type: none;
+}

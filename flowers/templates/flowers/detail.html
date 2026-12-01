@@ -1,0 +1,123 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ flower.name }} | Zuri Greens{% endblock %}
+
+{% block content %}
+<section class="detail-wrap">
+    <div class="site-container">
+        <div class="breadcrumb detail-breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'shop' %}">Shop</a>
+            <span>/</span>
+            {% if flower.category == 'pots' %}
+                <a href="{% url 'fibreglass_pots' %}">Fibreglass Flower Pots</a>
+            {% elif flower.category == 'bouquets' %}
+                <a href="{% url 'flower_bouquets' %}">Flower Bouquets</a>
+            {% else %}
+                <a href="{% url 'potted_plants' %}">Potted &amp; Hanging Plants</a>
+            {% endif %}
+            <span>/</span>
+            <span>{{ flower.name }}</span>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-media">
+                {% if flower.image %}
+                    <img src="{{ flower.image.url }}" alt="{{ flower.name }}">
+                {% else %}
+                    <img src="{% static 'images/placeholder.png' %}" alt="{{ flower.name }}">
+                {% endif %}
+            </div>
+
+            <div class="detail-info">
+                <div class="detail-badges">
+                    <span class="badge badge-seasonal" style="border: 1px solid var(--green-200);">{{ flower.get_category_display }}</span>
+                    {% if flower.is_bestseller %}<span class="badge badge-best">Popular</span>{% endif %}
+                    {% if flower.is_new %}<span class="badge badge-new">New</span>{% endif %}
+                </div>
+
+                <h1>{{ flower.name }}</h1>
+                <div class="detail-price">KSh {{ flower.price }}</div>
+
+                <div class="detail-description">
+                    <h3>Product Details</h3>
+                    <ul>
+                        {% for line in description_lines %}
+                            <li>{{ line }}</li>
+                        {% empty %}
+                            <li>Curated with care by Zuri Greens Nairobi.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="detail-cta">
+                    <a href="{% url 'add_to_cart' flower.id %}" class="btn btn-primary">Add to Cart</a>
+                    <a href="{% url 'shop' %}" class="btn btn-outline-green">Continue Shopping</a>
+                </div>
+
+                <div class="detail-perks">
+                    {% if flower.category == 'pots' %}
+                        <div>🏺 Weatherproof fibreglass</div>
+                        <div>✨ Lightweight &amp; durable</div>
+                        <div>🎨 Indoor &amp; outdoor ready</div>
+                        <div>🚚 Delivery across Nairobi</div>
+                    {% elif flower.category == 'bouquets' %}
+                        <div>💐 Farm-fresh cut daily</div>
+                        <div>🎀 Custom ribbon at checkout</div>
+                        <div>💌 Personalized gift card</div>
+                        <div>🚚 Same-day Nairobi delivery</div>
+                    {% else %}
+                        <div>🌿 Healthy nursery-grown</div>
+                        <div>🪴 Ready to display or hang</div>
+                        <div>☀️ Care guidance included</div>
+                        <div>🚚 Safe Nairobi delivery</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if related_flowers %}
+        <div class="related-section">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">More from {{ flower.get_category_display }}</span>
+                    <h2 class="section-title">You May Also Like</h2>
+                </div>
+                <a href="{% url 'shop' %}" class="btn btn-outline-green btn-sm">View Full Shop</a>
+            </div>
+
+            <div class="product-grid">
+                {% for item in related_flowers %}
+                <article class="product-card">
+                    <a href="{% url 'flower_detail' item.id %}" class="product-media">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+                        {% endif %}
+                    </a>
+                    <div class="product-body">
+                        <h3 class="product-title">
+                            <a href="{% url 'flower_detail' item.id %}">{{ item.name }}</a>
+                        </h3>
+                        <div class="product-footer">
+                            <span class="product-price">KSh {{ item.price }}</span>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-cart-icon-btn" title="Add to Cart" aria-label="Add {{ item.name }} to Cart">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                    <line x1="14" y1="9" x2="14" y2="15"></line>
+                                    <line x1="11" y1="12" x2="17" y2="12"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

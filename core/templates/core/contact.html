@@ -1,0 +1,90 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Contact Us | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>Contact Us</span>
+        </div>
+        <h1>Get in Touch with Zuri Greens</h1>
+        <p>Questions about a bouquet, same-day delivery, or custom event florals? Our Nairobi team is happy to help.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section" id="message">
+    <div class="site-container">
+        <div class="contact-grid">
+            <div class="panel-card">
+                <span class="section-kicker">Visit or Call</span>
+                <h2 style="font-size: 1.75rem; margin-bottom: 8px;">Contact Information</h2>
+                <p style="color: var(--text-secondary); font-size: 0.94rem;">Reach our studio directly or stop by our Nairobi shop to browse fresh stems in person.</p>
+
+                <div class="contact-info-list">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📞</div>
+                        <div>
+                            <strong>Phone &amp; WhatsApp</strong>
+                            <span><a href="tel:0720827034">0720 827 034</a></span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <span>support@zurigreens.co.ke</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📍</div>
+                        <div>
+                            <strong>Location</strong>
+                            <span>Along Northern Bypass, Opposite Peach Cars, Nairobi, Kenya</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">🕒</div>
+                        <div>
+                            <strong>Opening Hours</strong>
+                            <span>Mon – Sat: 8:00 AM – 7:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <span class="section-kicker">Direct Inquiry</span>
+                <h2 style="font-size: 1.75rem; margin-bottom: 18px;">Send Us a Message</h2>
+
+                {% if submitted %}
+                <div class="alert-success">
+                    🌿 Thank you{% if sender_name %}, {{ sender_name }}{% endif %}! Your message has been received by Zuri Greens. We'll respond shortly.
+                </div>
+                {% endif %}
+
+                <form action="{% url 'contact_form' %}" method="POST" class="styled-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Amina Wanjiku" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us about your bouquet, occasion, or delivery date..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

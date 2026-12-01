@@ -1,0 +1,71 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Search: {{ query }} | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>Search Results</span>
+        </div>
+        <h1>Search Results{% if query %} for "{{ query }}"{% endif %}</h1>
+        <p>{% if results %}Found {{ results|length }} fresh match{{ results|length|pluralize:"es" }} in our catalog.{% else %}No matching stems found. Try another floral name below.{% endif %}</p>
+
+        <form method="get" action="{% url 'search_flowers' %}" class="inline-search-bar" role="search">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search fibreglass pots, roses, tulips, ferns..." required>
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        {% if results %}
+        <div class="product-grid">
+            {% for flower in results %}
+            <article class="product-card">
+                <a href="{% url 'flower_detail' flower.id %}" class="product-media">
+                    {% if flower.image %}
+                        <img src="{{ flower.image.url }}" alt="{{ flower.name }}" loading="lazy">
+                    {% endif %}
+                    <div class="product-badges">
+                        {% if flower.is_bestseller %}<span class="badge badge-best">Bestseller</span>{% endif %}
+                        {% if flower.is_new %}<span class="badge badge-new">New</span>{% endif %}
+                    </div>
+                </a>
+                <div class="product-body">
+                    <h3 class="product-title">
+                        <a href="{% url 'flower_detail' flower.id %}">{{ flower.name }}</a>
+                    </h3>
+                    <div class="product-footer">
+                        <span class="product-price">KSh {{ flower.price }}</span>
+                        <a href="{% url 'add_to_cart' flower.id %}" class="add-cart-icon-btn" title="Add to Cart" aria-label="Add {{ flower.name }} to Cart">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                <line x1="14" y1="9" x2="14" y2="15"></line>
+                                <line x1="11" y1="12" x2="17" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h2>No Flowers Matched "{{ query }}"</h2>
+            <p>Try searching for classic varieties like Rose, Tulip, Orchid, Peonies, or Sunflower.</p>
+            <a href="{% url 'home' %}#collection" class="btn btn-primary">Explore Full Collection</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

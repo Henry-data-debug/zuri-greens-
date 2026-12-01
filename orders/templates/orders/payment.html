@@ -1,0 +1,102 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Payment | Zuri Greens{% endblock %}
+
+{% block full_bleed %}
+<section class="page-hero">
+    <div class="site-container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'cart' %}">Cart</a>
+            <span>/</span>
+            <span>Payment</span>
+        </div>
+        <h1>Complete Your Order</h1>
+        <p>Choose your preferred payment method in Kenyan Shillings (KSh).</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="site-container">
+        <div class="flow-container">
+            <div class="stepper">
+                <div class="step-item done">
+                    <div class="step-num">&#10003;</div>
+                    <span>Delivery</span>
+                </div>
+                <div class="step-item done">
+                    <div class="step-num">&#10003;</div>
+                    <span>Customize</span>
+                </div>
+                <div class="step-item active">
+                    <div class="step-num">3</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2 style="font-size: 1.6rem; margin-bottom: 18px;">Select Payment Method</h2>
+                <form method="POST" class="styled-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="payment_method">Payment Option</label>
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="mpesa">M-Pesa Mobile Money (KSh)</option>
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="card">Credit / Debit Card</option>
+                        </select>
+                    </div>
+
+                    <div id="mpesa-fields" class="payment-extra-box">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="mpesa_phone">M-Pesa Phone Number</label>
+                            <input type="tel" id="mpesa_phone" name="mpesa_phone" placeholder="07XX XXX XXX">
+                        </div>
+                    </div>
+
+                    <div id="card-fields" class="payment-extra-box" style="display: none;">
+                        <div class="form-group">
+                            <label for="card_number">Card Number</label>
+                            <input type="text" id="card_number" name="card_number" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" name="expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" name="cvv" placeholder="***">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm &amp; Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const paymentMethodSelect = document.getElementById('payment_method');
+    const cardFields = document.getElementById('card-fields');
+    const mpesaFields = document.getElementById('mpesa-fields');
+
+    function togglePaymentFields() {
+        const val = paymentMethodSelect.value;
+        cardFields.style.display = val === 'card' ? 'block' : 'none';
+        mpesaFields.style.display = val === 'mpesa' ? 'block' : 'none';
+    }
+
+    paymentMethodSelect.addEventListener('change', togglePaymentFields);
+    togglePaymentFields();
+});
+</script>
+{% endblock %}
