@@ -1967,70 +1967,86 @@ h1, h2, h3, h4 {
         font-size: 0.84rem;
     }
 
-    /* Hero Mobile Refinement */
+    /* Hero Mobile Refinement — Compact & Balanced */
     .hero-editorial {
-        min-height: 82vh;
+        min-height: auto;
+    }
+
+    .hero-overlay {
+        background:
+            radial-gradient(ellipse at center, rgba(15, 38, 26, 0.62) 0%, rgba(10, 26, 18, 0.82) 100%),
+            linear-gradient(180deg, rgba(10, 26, 18, 0.22) 0%, rgba(10, 26, 18, 0.08) 45%, rgba(10, 26, 18, 0.52) 100%);
     }
 
     .hero-foreground {
-        padding: 52px 16px 40px;
+        padding: 30px 16px 26px;
     }
 
     .hero-eyebrow-lux {
-        font-size: 0.65rem;
-        letter-spacing: 0.14em;
-        padding: 7px 14px;
-        margin-bottom: 20px;
+        font-size: 0.58rem;
+        letter-spacing: 0.11em;
+        padding: 5px 12px;
+        margin-bottom: 12px;
     }
 
     .hero-headline-lux {
-        font-size: 2.15rem;
-        line-height: 1.14;
-        margin-bottom: 16px;
+        font-size: 1.72rem;
+        line-height: 1.15;
+        margin-bottom: 10px;
     }
 
     .hero-subheadline-lux {
-        font-size: 0.96rem;
-        margin-bottom: 26px;
+        font-size: 0.86rem;
+        line-height: 1.52;
+        margin-bottom: 18px;
     }
 
     .hero-cta-row {
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
     }
 
     .btn-lux-gold,
     .btn-lux-glass {
         width: 100%;
-        padding: 13px 22px;
-        font-size: 0.92rem;
+        padding: 11px 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
     }
 
     .hero-glass-search {
-        padding: 5px 5px 5px 14px;
+        padding: 4px 4px 4px 12px;
+        gap: 6px;
+    }
+
+    .hero-search-icon {
+        width: 15px;
+        height: 15px;
     }
 
     .hero-glass-search input {
-        font-size: 0.88rem;
+        font-size: 0.82rem;
+        padding: 7px 2px;
     }
 
     .hero-glass-search button {
-        padding: 10px 18px;
-        font-size: 0.84rem;
+        padding: 8px 14px;
+        font-size: 0.8rem;
     }
 
     .hero-bottom-inner {
-        padding: 16px;
+        padding: 12px 14px;
         flex-direction: column;
-        gap: 14px;
+        gap: 10px;
     }
 
     .hero-trust-metrics {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        gap: 6px;
         text-align: center;
     }
 
@@ -2041,16 +2057,25 @@ h1, h2, h3, h4 {
     .trust-metric {
         flex-direction: column;
         align-items: center;
-        gap: 3px;
+        gap: 2px;
     }
 
     .trust-metric strong {
-        font-size: 1.15rem;
+        font-size: 1rem;
     }
 
     .trust-metric span {
-        font-size: 0.68rem;
-        line-height: 1.25;
+        font-size: 0.64rem;
+        line-height: 1.2;
+    }
+
+    .hero-dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .hero-dot.active {
+        width: 22px;
     }
 
     /* Sections & Filter Pills */
@@ -2242,17 +2267,81 @@ h1, h2, h3, h4 {
         padding: 6px;
     }
 
-    /* Footer Mobile */
+    /* Footer Mobile — Clean Compact 2-Column Layout */
     .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 48px 16px 36px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        padding: 36px 16px 28px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-mark {
+        width: 46px;
+        height: 46px;
+    }
+
+    .footer-brand-name {
+        font-size: 1.3rem;
+    }
+
+    .footer-brand-sub {
+        font-size: 0.62rem;
+    }
+
+    .footer-description {
+        font-size: 0.84rem;
+        line-height: 1.55;
+        margin-bottom: 16px;
+        max-width: 100%;
+    }
+
+    .footer-col h4 {
+        font-size: 0.76rem;
+        margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+        gap: 8px;
+    }
+
+    .footer-col a {
+        font-size: 0.84rem;
+    }
+
+    .footer-col:last-child {
+        grid-column: 1 / -1;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-contact-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 14px;
+    }
+
+    .footer-contact-list li {
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+
+    .contact-label {
+        font-size: 0.66rem;
+    }
+
+    .footer-bottom {
+        padding: 14px 0;
+        font-size: 0.76rem;
     }
 
     .footer-bottom-inner {
         flex-direction: column;
         text-align: center;
-        gap: 6px;
+        gap: 4px;
     }
 }
 
