@@ -4,68 +4,77 @@
 {% block title %}Zuri Greens | Fibreglass Flower Pots, Fresh Bouquets &amp; Plants{% endblock %}
 
 {% block full_bleed %}
-<!-- Editorial Botanical Hero Section -->
-<section class="hero-section">
-    <div class="site-container hero-grid">
-        <div class="hero-content">
-            <span class="hero-eyebrow">🌿 Nairobi's Fibreglass Planters &amp; Botanical Studio</span>
-            <h1 class="hero-title">
+<!-- Full-Bleed Luxury Editorial Hero Section -->
+<section class="hero-editorial" aria-label="Zuri Greens Featured Showcase">
+    <!-- Auto-Playing Full-Bleed Background Slideshow -->
+    <div class="hero-slides" id="heroSlides" aria-hidden="true">
+        <div class="hero-slide active">
+            <img src="/media/products/pot_wave_trough_urn_set.jpg" alt="Architectural white and charcoal fibreglass planters on a sunlit patio" class="hero-slide-img">
+        </div>
+        <div class="hero-slide">
+            <img src="/media/products/bouquet_red_roses.jpg" alt="Luxury hand-tied red rose and eucalyptus bouquet in natural light" class="hero-slide-img">
+        </div>
+        <div class="hero-slide">
+            <img src="/media/products/plant_asparagus_fern.jpg" alt="Lush hanging fern and potted greenery in a modern living space" class="hero-slide-img">
+        </div>
+    </div>
+
+    <!-- Cinematic Multi-Stop Dark Botanical Overlay -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Wide, Uncrowded Centered Foreground Content -->
+    <div class="hero-foreground">
+        <div class="hero-content-wrap">
+            <span class="hero-eyebrow-lux">Nairobi's Fibreglass Planters &amp; Botanical Studio</span>
+
+            <h1 class="hero-headline-lux">
                 Sculpted <em>Fibreglass Pots</em> &amp; Fresh Flower Bouquets
             </h1>
-            <p class="hero-subtitle">
-                Elevate your home, patio, and celebrations with weather-resistant handcrafted fibreglass planters, vibrant hanging plants, and fresh hand-tied gifting bouquets delivered across Kenya.
+
+            <p class="hero-subheadline-lux">
+                Weather-resistant handcrafted planters, lush hanging greens, and hand-tied gifting bouquets delivered across Kenya.
             </p>
 
-            <div class="hero-actions">
-                <a href="{% url 'shop' %}" class="btn btn-gold">Shop All Products</a>
-                <a href="{% url 'fibreglass_pots' %}" class="btn btn-outline-light">Fibreglass Flower Pots</a>
-                <a href="{% url 'flower_bouquets' %}" class="btn btn-outline-light">Flower Bouquets</a>
+            <div class="hero-cta-row">
+                <a href="{% url 'shop' %}" class="btn btn-lux-gold">Shop Collections</a>
+                <a href="{% url 'flower_bouquets' %}" class="btn btn-lux-glass">Explore Bouquets</a>
             </div>
 
-            <form method="get" action="{% url 'search_flowers' %}" class="hero-search" role="search">
-                <input type="text" name="q" placeholder="Search fibreglass pots, roses, tulips, ferns..." required>
+            <form method="get" action="{% url 'search_flowers' %}" class="hero-glass-search" role="search">
+                <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" name="q" placeholder="Search fibreglass planters, red roses, tulips, ferns..." required>
                 <button type="submit">Search</button>
             </form>
+        </div>
+    </div>
 
-            <div class="hero-stats">
-                <div class="hero-stat">
+    <!-- Minimalist Bottom Trust Strip + Slide Indicator Dots -->
+    <div class="hero-bottom-bar">
+        <div class="hero-bottom-inner">
+            <div class="hero-trust-metrics">
+                <div class="trust-metric">
                     <strong>{{ pots_count }}+</strong>
                     <span>Fibreglass Pot Designs</span>
                 </div>
-                <div class="hero-stat">
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-metric">
                     <strong>{{ bouquets_count }}</strong>
                     <span>Fresh Gifting Bouquets</span>
                 </div>
-                <div class="hero-stat">
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-metric">
                     <strong>{{ plants_count }}</strong>
                     <span>Potted &amp; Hanging Plants</span>
                 </div>
             </div>
-        </div>
 
-        <div class="hero-visual">
-            {% if min_price %}
-            <div class="hero-float-badge">
-                <div class="hero-float-icon">🌿</div>
-                <div>
-                    <strong>Zuri Greens Studio</strong>
-                    <span>Starting from KSh {{ min_price }}</span>
-                </div>
-            </div>
-            {% endif %}
-
-            <div class="hero-mosaic">
-                {% for flower in hero_flowers %}
-                <a href="{% url 'flower_detail' flower.id %}" class="hero-photo-card {% if forloop.first %}tall{% endif %}">
-                    {% if flower.image %}
-                        <img src="{{ flower.image.url }}" alt="{{ flower.name }}">
-                    {% endif %}
-                    <div class="hero-photo-caption">
-                        <span>{{ flower.name }}</span>
-                        <span>KSh {{ flower.price }}</span>
-                    </div>
-                </a>
-                {% endfor %}
+            <div class="hero-slide-dots" id="heroSlideDots" role="tablist" aria-label="Hero slides">
+                <button type="button" class="hero-dot active" data-slide="0" aria-label="Show Fibreglass Planters slide" aria-selected="true"></button>
+                <button type="button" class="hero-dot" data-slide="1" aria-label="Show Fresh Bouquets slide" aria-selected="false"></button>
+                <button type="button" class="hero-dot" data-slide="2" aria-label="Show Hanging Plants slide" aria-selected="false"></button>
             </div>
         </div>
     </div>
@@ -227,4 +236,80 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const slides = document.querySelectorAll('#heroSlides .hero-slide');
+    const dots = document.querySelectorAll('#heroSlideDots .hero-dot');
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer = null;
+    const INTERVAL_MS = 5000;
+
+    function goToSlide(nextIndex) {
+        if (nextIndex === current) return;
+        const prevSlide = slides[current];
+        const nextSlide = slides[nextIndex];
+
+        slides.forEach(function(s) {
+            if (s !== prevSlide && s !== nextSlide) {
+                s.classList.remove('active', 'exiting');
+            }
+        });
+
+        prevSlide.classList.remove('active');
+        prevSlide.classList.add('exiting');
+
+        // Restart Ken Burns cleanly on the incoming slide
+        nextSlide.classList.remove('exiting', 'active');
+        void nextSlide.offsetWidth;
+        nextSlide.classList.add('active');
+
+        dots.forEach(function(dot, idx) {
+            const isActive = idx === nextIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        current = nextIndex;
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+        timer = setInterval(function() {
+            goToSlide((current + 1) % slides.length);
+        }, INTERVAL_MS);
+    }
+
+    function stopAutoplay() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    }
+
+    dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+            const idx = parseInt(dot.getAttribute('data-slide'), 10);
+            if (!isNaN(idx)) {
+                goToSlide(idx);
+                startAutoplay();
+            }
+        });
+    });
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            startAutoplay();
+        }
+    });
+
+    startAutoplay();
+})();
+</script>
 {% endblock %}
