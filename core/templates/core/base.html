@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Zuri Greens | Fresh Blooms &amp; Botanical Bouquets{% endblock %}</title>
-    <link rel="icon" type="image/svg+xml" href="{% static 'icons/flower-icon.svg' %}">
+    <title>{% block title %}Zuri Greens | Greener Beautiful Spaces{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'icons/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'icons/zuri-greens-logo.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,10 +18,10 @@
     <header class="site-header" id="siteHeader">
         <div class="site-container header-inner">
             <a href="{% url 'home' %}" class="brand-logo" aria-label="Zuri Greens Home">
-                <img src="{% static 'icons/flower-icon.svg' %}" alt="Zuri Greens Emblem" class="brand-mark">
+                <img src="{% static 'icons/zuri-greens-logo.png' %}" alt="Zuri Greens Logo" class="brand-mark">
                 <div class="brand-text">
                     <span class="brand-name">Zuri Greens</span>
-                    <span class="brand-tagline">Planters &amp; Florals</span>
+                    <span class="brand-tagline">Greener Beautiful Spaces</span>
                 </div>
             </a>
 
@@ -68,8 +69,11 @@
         <div class="site-container footer-grid">
             <div class="footer-brand-col">
                 <a href="{% url 'home' %}" class="footer-brand">
-                    <img src="{% static 'icons/flower-icon.svg' %}" alt="Zuri Greens Emblem" class="footer-mark">
-                    <span class="footer-brand-name">Zuri Greens</span>
+                    <img src="{% static 'icons/zuri-greens-logo.png' %}" alt="Zuri Greens Logo" class="footer-mark">
+                    <div class="footer-brand-text">
+                        <span class="footer-brand-name">Zuri Greens</span>
+                        <span class="footer-brand-sub">Greener Beautiful Spaces</span>
+                    </div>
                 </a>
                 <p class="footer-description">
                     Bringing nature's finest blooms and lush botanical arrangements to every celebration. Sustainably sourced, artfully arranged, and delivered fresh across Nairobi.
@@ -154,10 +158,19 @@
             });
 
             if (toggle && nav) {
-                toggle.addEventListener('click', function() {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
                     const isOpen = nav.classList.toggle('open');
                     toggle.classList.toggle('open', isOpen);
                     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                        nav.classList.remove('open');
+                        toggle.classList.remove('open');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    }
                 });
             }
         })();
